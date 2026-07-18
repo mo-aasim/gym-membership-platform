@@ -5,6 +5,7 @@ import { errorHandler } from "./middleware/errorHandler";
 import authRoutes from "./routes/authRoutes";
 import planRoutes from "./routes/planRoutes";
 import orderRoutes from "./routes/orderRoutes";
+import contentRoutes from "./routes/contentRoutes";
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   app.use("/api/auth", authRoutes);
   app.use("/api/plans", planRoutes);
   app.use("/api/orders", orderRoutes);
+  app.use("/api/content", contentRoutes);
 
   app.use(errorHandler);
   return app;

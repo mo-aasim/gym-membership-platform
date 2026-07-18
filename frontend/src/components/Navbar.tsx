@@ -1,49 +1,70 @@
 import { Link, useNavigate } from "react-router-dom";
+import { Flame } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
-  const { isAuthenticated, username, logout, theme, toggleTheme } = useAuth();
+  const { isAuthenticated, username, logout } = useAuth();
   const navigate = useNavigate();
 
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-ink-900/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/80 backdrop-blur-xl dark:border-white/5 dark:bg-surface-dark/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold">
-          <span className="text-2xl">🔥</span>
-          <span>
-            ZIM<span className="text-flame-500">Fitness</span>
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-xl font-extrabold text-ink-900 dark:text-white"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-flame-500 text-white">
+            <Flame className="h-5 w-5" />
           </span>
+          ZIM<span className="text-flame-500">Fitness</span>
         </Link>
 
-        <nav className="flex items-center gap-2 sm:gap-4">
-          <Link to="/" className="text-sm font-medium text-white/80 hover:text-flame-500">
+        <nav className="flex items-center gap-1 sm:gap-2">
+          <Link
+            to="/"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-flame-600 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-flame-400 sm:block"
+          >
             Home
           </Link>
-          <Link to="/plans" className="text-sm font-medium text-white/80 hover:text-flame-500">
+          <Link
+            to="/plans"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-flame-600 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-flame-400 sm:block"
+          >
             Plans
           </Link>
+          <Link
+            to="/trainers"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-flame-600 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-flame-400 sm:block"
+          >
+            Trainers
+          </Link>
+          <Link
+            to="/schedule"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-flame-600 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-flame-400 sm:block"
+          >
+            Schedule
+          </Link>
           {isAuthenticated && (
-            <Link to="/dashboard" className="text-sm font-medium text-white/80 hover:text-flame-500">
+            <Link
+              to="/dashboard"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-flame-600 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-flame-400"
+            >
               Dashboard
             </Link>
           )}
-          <button
-            onClick={toggleTheme}
-            className="btn-outline px-3 py-1.5 text-sm"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? "☀️" : "🌙"}
-          </button>
+          <ThemeToggle />
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
-              <span className="hidden text-sm text-white/60 sm:block">{username}</span>
-              <button
-                onClick={() => {
-                  logout();
-                  navigate("/login");
-                }}
-                className="btn-outline px-3 py-1.5 text-sm"
-              >
+              <span className="hidden text-sm text-muted sm:block">
+                {username}
+              </span>
+              <button onClick={handleLogout} className="btn-outline text-sm">
                 Logout
               </button>
             </div>
