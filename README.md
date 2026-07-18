@@ -5,20 +5,27 @@ A full-stack gym membership web app: browse plans, register/login, and "purchase
 > **Stack:** React 18 + TypeScript (Vite) · Express + TypeScript · Prisma ORM · SQLite (dev) / PostgreSQL (prod) · JWT + bcrypt · Zod · Tailwind CSS · Recharts
 
 ## Features
+- 🌗 **Light/Dark theme** toggle (respects OS preference, persisted to `localStorage`)
+- 🎬 **Framer Motion** page transitions, animated stat counters, testimonials carousel, hover-lift cards
 - 🔐 **JWT auth** with bcrypt-hashed passwords
-- 💪 **Membership plans** served from the database
+- 💪 **Membership plans** served from the database (tagline, feature list, "Most Popular" highlight)
+- 🧑‍🏫 **Trainers** page with profiles, specialties, and ratings
+- 🗓️ **Class schedule** page — weekly timetable grouped by day
 - 💳 Plan purchase via **Stripe Payment Intents** (test mode)
-- 📊 Member **dashboard** with Recharts bar + pie charts of spend
+- 📊 Member **dashboard** with theme-aware Recharts bar + pie charts of spend, plus spending stats
 - 🧮 Built-in **BMI calculator**
-- ✨ Animated stat counters, testimonials, "Most Popular" plan badge
-- 🌗 Working **light/dark theme** toggle (persisted to `localStorage`)
+- ✨ Animated stat counters, testimonials carousel, "Most Popular" plan badge, site footer
 - ✅ Zod validation, centralized error handling, integration tests
 
 ## Architecture
 ```
 gym-app/
 ├── backend/   Express + TS + Prisma  (port 4001)
-└── frontend/  React + TS + Vite + Tailwind + Recharts (port 5174)
+│   ├── plans: tagline/features/highlight
+│   └── content: Trainer + ClassSession models, seed + read endpoints
+└── frontend/  React + TS + Vite + Tailwind + Recharts + Framer Motion (port 5174)
+    ├── pages: Home, Plans, Trainers, Schedule, Login, Dashboard
+    └── shared: ThemeProvider, motion/feedback components, Footer
 ```
 
 ## Getting Started
@@ -45,6 +52,8 @@ cd frontend && npm install && npm run dev
 | POST | `/api/auth/register` | No | Register → JWT |
 | POST | `/api/auth/login` | No | Login → JWT |
 | GET | `/api/plans` | No | List plans |
+| GET | `/api/content/trainers` | No | List trainers |
+| GET | `/api/content/schedule` | No | List weekly class schedule |
 | POST | `/api/orders/purchase` | Yes | Stripe PaymentIntent |
 | POST | `/api/orders/confirm` | Yes | Record purchase |
 | GET | `/api/orders` | Yes | Order history |
