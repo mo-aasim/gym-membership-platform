@@ -17,10 +17,32 @@ model User {
 }
 
 model Plan {
-  id     String @id @default(cuid())
-  name   String @unique
-  price  Int
+  id       String  @id @default(cuid())
+  name     String  @unique
+  price    Int
+  tagline  String  @default("")
+  features String  @default("[]")
+  highlight Boolean @default(false)
   orders Order[]
+}
+
+model Trainer {
+  id       String  @id @default(cuid())
+  name     String
+  role     String
+  bio      String
+  img      String
+  rating   Float   @default(0)
+  specialties String @default("[]")
+}
+
+model ClassSession {
+  id       String @id @default(cuid())
+  day      String
+  time     String
+  name     String
+  trainer  String
+  level    String @default("All levels")
 }
 
 model Order {

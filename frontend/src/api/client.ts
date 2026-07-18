@@ -1,4 +1,4 @@
-import { Plan, Order } from "../types";
+import { Plan, Order, Trainer, ClassSession } from "../types";
 
 const TOKEN_KEY = "gym_token";
 
@@ -55,6 +55,8 @@ export const api = {
       body: JSON.stringify({ username, password }),
     }),
   plans: () => request<{ plans: Plan[] }>("/plans"),
+  trainers: () => request<{ trainers: Trainer[] }>("/content/trainers"),
+  schedule: () => request<{ schedule: ClassSession[] }>("/content/schedule"),
   orders: () => request<{ orders: Order[] }>("/orders"),
   purchase: (planId: string) =>
     request<{ clientSecret: string; amount: number }>("/orders/purchase", {
